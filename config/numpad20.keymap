@@ -18,6 +18,29 @@
             bindings = <&kp LC(A) &kp DEL>;
             display-name = "Clear All";
         };
+
+        /* Select Bluetooth profile, then blink the backlight once.
+         * Two toggles: the light returns to the state it was in. */
+        bt_blink: bt_blink {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            wait-ms = <250>;
+            tap-ms = <30>;
+            bindings
+                = <&macro_param_1to2 &bt BT_SEL MACRO_PLACEHOLDER>
+                , <&ext_power EP_TOG &ext_power EP_TOG>;
+            display-name = "BT + Blink";
+        };
+
+        /* Switch between USB and Bluetooth, then blink once */
+        out_blink: out_blink {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <250>;
+            tap-ms = <30>;
+            bindings = <&out OUT_TOG &ext_power EP_TOG &ext_power EP_TOG>;
+            display-name = "Output + Blink";
+        };
     };
 
     behaviors {
@@ -61,11 +84,11 @@
         fn_layer {
             display-name = "Fn";
             bindings = <
-                &none         &studio_unlock  &out OUT_TOG       &kp LC(Z)
-                &none         &none           &none              &none
-                &bt BT_SEL 3  &bt BT_SEL 4    &none              &bt BT_CLR
-                &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2       &kp LC(BSPC)
-                &trans        &none           &ext_power EP_TOG  &none
+                &none        &studio_unlock  &ext_power EP_TOG  &kp LC(Z)
+                &none        &none           &none              &none
+                &bt_blink 3  &bt_blink 4     &none              &bt BT_CLR
+                &bt_blink 0  &bt_blink 1     &bt_blink 2        &kp LC(BSPC)
+                &trans       &none           &out_blink         &none
             >;
         };
 
