@@ -52,8 +52,8 @@
             bindings = <
                 &kp KP_NUM  &kp KP_DIVIDE  &kp KP_MULTIPLY  &kp KP_MINUS
                 &kp KP_N7   &kp KP_N8      &kp KP_N9        &kp KP_PLUS
-                &kp KP_N4   &kp KP_N5      &kp KP_N6        &kp BSPC
-                &kp KP_N1   &kp KP_N2      &kp KP_N3        &clr 0 DEL
+                &kp KP_N4   &kp KP_N5      &kp KP_N6        &clr 0 DEL
+                &kp KP_N1   &kp KP_N2      &kp KP_N3        &kp BSPC
                 &mo L_FN    &kp KP_N0      &kp KP_DOT       &kp KP_ENTER
             >;
         };
@@ -63,8 +63,8 @@
             bindings = <
                 &none         &studio_unlock  &out OUT_TOG       &kp LC(Z)
                 &none         &none           &none              &none
-                &bt BT_SEL 3  &bt BT_SEL 4    &none              &kp LC(BSPC)
-                &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2       &bt BT_CLR
+                &bt BT_SEL 3  &bt BT_SEL 4    &none              &bt BT_CLR
+                &bt BT_SEL 0  &bt BT_SEL 1    &bt BT_SEL 2       &kp LC(BSPC)
                 &trans        &none           &ext_power EP_TOG  &none
             >;
         };
