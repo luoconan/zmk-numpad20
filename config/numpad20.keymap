@@ -32,6 +32,19 @@
             display-name = "BT + Blink";
         };
 
+        /* Forget the pairing on the selected profile, then blink twice */
+        clr_blink: clr_blink {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <250>;
+            tap-ms = <30>;
+            bindings
+                = <&bt BT_CLR>
+                , <&ext_power EP_TOG &ext_power EP_TOG>
+                , <&ext_power EP_TOG &ext_power EP_TOG>;
+            display-name = "Clear BT + 2 Blinks";
+        };
+
         /* Switch between USB and Bluetooth, then blink once */
         out_blink: out_blink {
             compatible = "zmk,behavior-macro";
@@ -86,7 +99,7 @@
             bindings = <
                 &none        &studio_unlock  &ext_power EP_TOG  &kp LC(Z)
                 &none        &none           &none              &none
-                &bt_blink 3  &bt_blink 4     &none              &bt BT_CLR
+                &bt_blink 3  &bt_blink 4     &none              &clr_blink
                 &bt_blink 0  &bt_blink 1     &bt_blink 2        &kp LC(BSPC)
                 &trans       &none           &out_blink         &none
             >;
